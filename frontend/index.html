@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Burnout Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div id="login-section">
+      <h2>Student Burnout Assistant</h2>
+      <button id="loginBtn">Sign in with Google</button>
+    </div>
+
+    <div id="dashboard" style="display:none;">
+      <header>
+        <h2>Welcome, <span id="username">User</span></h2>
+        <button id="logoutBtn">Logout</button>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+          <h3>Stress Score</h3>
+          <div id="stressScore">-</div>
+        </div>
+        <div class="card">
+          <h3>Burnout Risk</h3>
+          <div id="riskIndicator">-</div>
+        </div>
+        <div class="card">
+          <h3>Weekly Schedule</h3>
+          <ul id="scheduleList"></ul>
+        </div>
+      </section>
+
+      <section class="chat">
+        <h3>Chat with AI Agent</h3>
+        <textarea id="userInput" rows="3" placeholder="Write how you feel or ask for help..."></textarea>
+        <button id="sendBtn">Send</button>
+        <div id="chatOutput"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
