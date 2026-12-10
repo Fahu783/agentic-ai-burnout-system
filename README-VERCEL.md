@@ -1,26 +1,43 @@
-# Vercel deployment
+# MindHarbor — Vercel deployment
 
 ## Architecture
-- Static frontend: `public/`
-- FastAPI ASGI API: `api/index.py` (imports `backend.main:app`)
-- Route mapping: `vercel.json` maps `/api/*` to the FastAPI function.
-- The current burnout detector is a lightweight heuristic + VADER sentiment indicator. It is not a clinical assessment and does not use an LLM.
+- Static frontend: `public/` (served by Vercel's CDN).
+- FastAPI application: root `app.py`, importing `backend.main:app`.
+- API endpoints: `GET /api/health`, `POST /api/agent`.
+- No database or credentials are required for the demo. Each request is processed in memory; check-ins are not persisted.
 
-## Deploy
-1. Push this branch to GitHub.
-2. In Vercel, choose **Add New → Project** and import `Fahu783/agentic-ai-burnout-system`.
-3. Select branch `vercel-deployment`.
-4. Leave Framework Preset as **Other**. Leave Build Command empty. Set Output Directory to `public`; Root Directory is `./`.
-5. Deploy. Test `https://YOUR-DEPLOYMENT.vercel.app/api/health` and submit a sample check-in in the UI.
+## Deploy from GitHub
+1. Open https://vercel.com/new and sign in.
+2. Import the repository `Fahu783/agentic-ai-burnout-system`.
+3. Choose branch `vercel-deployment` for this prepared version.
+4. Framework Preset: **Other** (or allow Vercel to detect FastAPI).
+5. Leave Build Command and Output Directory empty/default. Do not set the Root Directory to `public`.
+6. Click **Deploy**.
+7. When deployment completes, open the generated domain and test the check-in. Also open `https://YOUR-DOMAIN/api/health`; it should return JSON with status `ok`.
 
-## Environment and data
-No API keys are required for the demo deployment. Firestore writes are disabled unless valid Google Application Default Credentials are available; Vercel deployments without credentials run without persistence. Do not commit service-account JSON or secrets. Do not collect identifying or sensitive journal text in an unauthenticated demo.
+## Deploy using PowerShell (alternative)
+Install Node.js first, then run:
+```powershell
+npm install -g vercel
+cd C:\Users\$env:USERNAME\agentic-ai-burnout-system
+vercel login
+vercel
+```
+Follow the prompts, then publish production with:
+```powershell
+vercel --prod
+```
 
 ## Local test (PowerShell)
 ```powershell
-py -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-uvicorn backend.main:app --reload --port 8000
+python -m uvicorn app:app --reload --port 8000
 ```
-Open `http://127.0.0.1:8000/docs` for API docs. The static frontend can be served from `public` with any static file server; on Vercel, frontend requests use the same-origin `/api/agent` endpoint.
+Open `http://127.0.0.1:8000/` for the static page when using Vercel CLI (`vercel dev`); for a plain Uvicorn run, serve the `public` folder separately or use the API docs at `http://127.0.0.1:8000/docs`. The easiest Vercel-like local test is `vercel dev`.
+
+## Important limitations
+- The current detector uses VADER sentiment and keyword heuristics. It is a demo signal, not a clinically validated burnout model or diagnosis.
+- The original Firebase login, Firestore persistence, Google Calendar integration, and LLM calls were incomplete/placeholders. They are not enabled in this deployment branch.
+- Do not enter names, contact details, or sensitive personal journal information. This demo does not provide clinical care or emergency support.
