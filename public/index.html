@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>MindHarbor — Student Wellness Companion</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <nav class="topbar"><a class="brand" href="/">mind<span>harbor</span></a><span class="status"><i></i> Wellness companion</span></nav>
+    <section class="hero">
+      <p class="eyebrow">A MOMENT FOR YOU</p>
+      <h1>Make space to<br><em>feel better.</em></h1>
+      <p class="intro">Share what’s on your mind. Get a gentle check-in and a practical next step for your day.</p>
+    </section>
+    <section class="panel">
+      <label for="message">How have things been lately?</label>
+      <p class="hint">You can mention workload, sleep, energy, or anything that’s on your mind.</p>
+      <textarea id="message" maxlength="3000" placeholder="I have been feeling overwhelmed because..." rows="6"></textarea>
+      <div class="controls"><span id="count">0 / 3000</span><button id="send">Get a check-in <span>→</span></button></div>
+      <p class="error" id="error" role="alert"></p>
+    </section>
+    <section class="results" id="results" hidden aria-live="polite">
+      <div class="result-head"><div><p class="eyebrow">YOUR CHECK-IN</p><h2>A little clarity, one step at a time.</h2></div><span id="risk" class="risk"></span></div>
+      <div class="score-row"><div><span class="muted">Stress indicator</span><strong id="score">—</strong></div><div class="meter"><span id="meter"></span></div></div>
+      <div class="reply"><p class="eyebrow">A NOTE FOR YOU</p><p id="reply"></p></div>
+      <div class="disclaimer">This is a simple, non-clinical reflection tool—not a diagnosis or a substitute for professional care.</div>
+    </section>
+    <footer><span>MindHarbor · Student wellness project</span><span>Your message is processed by the app API. Avoid entering identifying or highly sensitive information.</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
