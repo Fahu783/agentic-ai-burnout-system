@@ -4,40 +4,41 @@
 - Static frontend: `public/` (served by Vercel's CDN).
 - FastAPI application: root `app.py`, importing `backend.main:app`.
 - API endpoints: `GET /api/health`, `POST /api/agent`.
-- No database or credentials are required for the demo. Each request is processed in memory; check-ins are not persisted.
+- No API keys, database, or credentials are required for the demo. Check-ins are processed in memory and are not persisted.
 
 ## Deploy from GitHub
 1. Open https://vercel.com/new and sign in.
-2. Import the repository `Fahu783/agentic-ai-burnout-system`.
-3. Choose branch `vercel-deployment` for this prepared version.
-4. Framework Preset: **Other** (or allow Vercel to detect FastAPI).
-5. Leave Build Command and Output Directory empty/default. Do not set the Root Directory to `public`.
-6. Click **Deploy**.
-7. When deployment completes, open the generated domain and test the check-in. Also open `https://YOUR-DOMAIN/api/health`; it should return JSON with status `ok`.
+2. Import `Fahu783/agentic-ai-burnout-system`.
+3. Select the `vercel-deployment` branch.
+4. Let Vercel detect FastAPI. Do not set a custom Build Command, Output Directory, or Root Directory.
+5. Click **Deploy**.
+6. When deployment completes, open the generated domain. Test `https://YOUR-DOMAIN/api/health`; it should return JSON with status `ok`. Then submit a sample check-in on the home page.
 
 ## Deploy using PowerShell (alternative)
-Install Node.js first, then run:
+From the folder where you want the project:
 ```powershell
+git clone --branch vercel-deployment https://github.com/Fahu783/agentic-ai-burnout-system.git
+cd agentic-ai-burnout-system
 npm install -g vercel
-cd C:\Users\$env:USERNAME\agentic-ai-burnout-system
 vercel login
 vercel
 ```
-Follow the prompts, then publish production with:
+The first `vercel` command creates a preview deployment. To publish production:
 ```powershell
 vercel --prod
 ```
 
-## Local test (PowerShell)
+## Local API test (PowerShell)
+Use Python 3.12 or newer:
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m uvicorn app:app --reload --port 8000
 ```
-Open `http://127.0.0.1:8000/` for the static page when using Vercel CLI (`vercel dev`); for a plain Uvicorn run, serve the `public` folder separately or use the API docs at `http://127.0.0.1:8000/docs`. The easiest Vercel-like local test is `vercel dev`.
+The API docs are at `http://127.0.0.1:8000/docs`. For a production-like local preview including the static frontend, use `vercel dev` after running `vercel login` and linking the project.
 
 ## Important limitations
-- The current detector uses VADER sentiment and keyword heuristics. It is a demo signal, not a clinically validated burnout model or diagnosis.
-- The original Firebase login, Firestore persistence, Google Calendar integration, and LLM calls were incomplete/placeholders. They are not enabled in this deployment branch.
-- Do not enter names, contact details, or sensitive personal journal information. This demo does not provide clinical care or emergency support.
+- The stress indicator uses VADER sentiment and keyword heuristics. It is not a clinically validated burnout model or diagnosis.
+- The original Firebase login, Firestore persistence, Google Calendar integration, and LLM calls were placeholders/incomplete; they are intentionally not enabled in this demo deployment.
+- Do not enter names, contact details, or sensitive personal journal information. This demo is unauthenticated, does not save your check-ins, and is not a substitute for professional care or emergency support.
