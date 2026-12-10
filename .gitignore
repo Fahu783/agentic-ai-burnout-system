@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 keys/
 backend/local_data/
+.vercel/
+.env
+.env.*
+!.env.example
