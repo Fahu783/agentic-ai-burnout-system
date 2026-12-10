@@ -1,33 +1,28 @@
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from agent.agent_core import BurnoutAgent
-from tools.firestore_tool import FirestoreTool
+from pydantic import BaseModel, Field
 
-app = FastAPI(title="Agentic Burnout API")
+from backend.agent.agent_core import BurnoutAgent
 
+app = FastAPI(title="MindHarbor Student Wellness API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
-class MessageIn(BaseModel):
-    message: str
-    user_id: str = "demo_user"
-
-# instantiate agent and tools (singletons for demo)
 agent = BurnoutAgent()
-fs_tool = FirestoreTool()
 
-@app.post("/agent")
+class MessageIn(BaseModel):
+    message: str = Field(min_length=3, max_length=3000)
+
+@app.get("/api/health")
+async def health():
+    return {"status": "ok", "service": "mindharbor-api"}
+
+@app.post("/api/agent")
 async def interact(msg: MessageIn):
-    try:
-        reply, metrics = agent.handle_message(msg.user_id, msg.message)
-        # store metrics
-        fs_tool.store_user_metrics(msg.user_id, metrics)
-        return {"reply": reply, "metrics": metrics}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    reply, metrics = agent.handle_message("anonymous-demo", msg.message)
+    return {"reply": reply, "metrics": metrics}
